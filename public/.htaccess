@@ -1,0 +1,15 @@
+# Static export: each route is a folder with index.html (trailingSlash: true).
+# Without this, a direct visit or refresh to /about can hit the folder and return 403
+# when directory indexes are disabled.
+
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # /about -> /about/ when about/index.html exists (Apache serves the index inside the dir)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/ [R=301,L]
+</IfModule>
